@@ -28,8 +28,17 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+
+/* Voile de transition entre les rubriques (fondu au lieu d'un défilement) */
+.page-veil {
+  position: fixed; inset: 0; z-index: 95; pointer-events: none;
+  background: var(--green); opacity: 0;
+  transition: opacity .28s ease;
+}
+.page-veil.on { opacity: 1; pointer-events: auto; }
+.page-veil.out { transition-duration: .45s; }
+.mobile-menu.instant, .mobile-menu.instant * { transition: none !important; }
 
 body {
   margin: 0;
