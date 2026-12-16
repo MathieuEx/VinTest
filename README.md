@@ -17,3 +17,8 @@ Les dates passées disparaissent toutes seules ; sans évènement à venir, un m
 Ouvrir `assets/js/config.js` et coller l'adresse du formulaire de votre outil d'e-mailing (Brevo recommandé) dans `endpoint`.
 Champs envoyés : `EMAIL`, `PRENOM`, `INTERETS`, `OPT_IN`.
 Tant que rien n'est configuré, l'inscription ouvre un e-mail pré-rempli adressé à contact@lacavedeloenologue.fr.
+
+## Après chaque modification
+
+Les fichiers CSS, JS et images sont appelés avec un numéro de version (`?v=5`) dans `index.html`.
+Après une modification, augmenter ce numéro partout (`?v=6`, etc.) : les navigateurs rechargeront alors les nouveaux fichiers au lieu d'afficher l'ancienne version gardée en cache.
