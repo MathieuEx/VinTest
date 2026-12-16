@@ -48,21 +48,46 @@
       <a href="#top" class="brand" aria-label="La Cave de l'Œnologue — accueil">
         <img src="assets/img/logo.png" alt="La Cave de l'Œnologue — Vins, bières, spiritueux" width="232" height="55">
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="menu" class="main-nav" aria-label="Navigation principale">
+      <nav class="main-nav" aria-label="Navigation principale">
         <ul>
           <li><a href="#oenologue">L'œnologue</a></li>
           <li><a href="#selection">La sélection</a></li>
           <li><a href="#vignerons">Vignerons</a></li>
           <li><a href="#evenements">Évènements</a></li>
-          <li><a href="#concours">Concours</a></li>
-          <li><a href="#infos" class="btn btn-small">Nous rendre visite</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#infos">Infos</a></li>
+          <li><a href="#newsletter" class="btn btn-small">Newsletter</a></li>
         </ul>
       </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
   </header>
+
+  <!-- ========== MENU MOBILE ========== -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu-nav" aria-label="Menu mobile">
+      <ol>
+        <li><a href="#oenologue"><span>01</span>L'œnologue</a></li>
+        <li><a href="#selection"><span>02</span>La sélection</a></li>
+        <li><a href="#vignerons"><span>03</span>Les vignerons</a></li>
+        <li><a href="#evenements"><span>04</span>Évènements</a></li>
+        <li><a href="#concours"><span>05</span>Concours à l'aveugle</a></li>
+        <li><a href="#agenda"><span>06</span>Agenda &amp; actualités</a></li>
+        <li><a href="#infos"><span>07</span>Nous rendre visite</a></li>
+      </ol>
+    </nav>
+    <div class="mobile-menu-foot">
+      <div class="hero-status" data-open-status><span class="dot"></span><span class="status-text"></span></div>
+      <a href="#newsletter" class="btn">Recevoir la newsletter</a>
+      <div class="mobile-menu-links">
+        <a href="tel:+33532740522">05 32 74 05 22</a>
+        <a href="https://www.instagram.com/lacavedeloenologue/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
 
   <main id="contenu">
 
@@ -239,10 +264,10 @@
         </div>
 
         <div class="cta-row reveal">
-          <p>Les places sont limitées : inscrivez-vous pour réserver la vôtre.</p>
+          <p>Les places sont limitées : inscrivez-vous pour réserver la vôtre.<br><small>Ou recevez les prochaines dates en avant-première par la newsletter.</small></p>
           <div class="cta-actions">
             <a class="btn btn-dark" href="mailto:contact@lacavedeloenologue.fr?subject=Inscription%20%C3%A0%20un%20%C3%A9v%C3%A8nement">S'inscrire par e-mail</a>
-            <a class="btn btn-outline-dark" href="tel:+33532740522">05 32 74 05 22</a>
+            <a class="btn btn-outline-dark" href="#newsletter">Recevoir l'agenda</a>
           </div>
         </div>
       </div>
@@ -270,6 +295,61 @@
           </ol>
           <p class="podium">Les plus talentueux montent sur le podium et remportent de belles récompenses.</p>
           <a class="btn" href="mailto:contact@lacavedeloenologue.fr?subject=Concours%20de%20d%C3%A9gustation%20%C3%A0%20l'aveugle">Règlement &amp; inscription</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AGENDA & NEWSLETTER ========== -->
+    <section class="section section-dark agenda" id="agenda">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Agenda &amp; actualités</p>
+          <h2 class="reveal">Les prochains rendez-vous de la cave</h2>
+          <span class="rule reveal"></span>
+        </header>
+
+        <div class="agenda-grid">
+          <div class="agenda-list reveal" data-agenda>
+            <!-- Rempli automatiquement à partir de assets/js/agenda.js -->
+            <noscript><p class="agenda-empty">Activez JavaScript pour afficher l'agenda, ou contactez-nous au 05 32 74 05 22.</p></noscript>
+          </div>
+
+          <aside class="newsletter reveal" id="newsletter" aria-labelledby="newsletter-title">
+            <p class="eyebrow">La lettre de la cave</p>
+            <h3 id="newsletter-title">Ne manquez plus aucune soirée</h3>
+            <p>Dates des dégustations, soirées thématiques, concours à l'aveugle, arrivages et coups de cœur : recevez l'actualité de la cave directement par e-mail. Une à deux lettres par mois, pas plus.</p>
+
+            <form class="nl-form" data-newsletter novalidate>
+              <div class="nl-row">
+                <label class="field">
+                  <span>Prénom <small>(facultatif)</small></span>
+                  <input type="text" name="PRENOM" autocomplete="given-name">
+                </label>
+                <label class="field">
+                  <span>Adresse e-mail</span>
+                  <input type="email" name="EMAIL" autocomplete="email" required placeholder="vous@exemple.fr">
+                </label>
+              </div>
+
+              <fieldset class="nl-interests">
+                <legend>Je souhaite être informé·e de&nbsp;:</legend>
+                <label class="chip"><input type="checkbox" name="INTERETS" value="Évènements & soirées" checked><span>Évènements &amp; soirées</span></label>
+                <label class="chip"><input type="checkbox" name="INTERETS" value="Concours à l'aveugle" checked><span>Concours à l'aveugle</span></label>
+                <label class="chip"><input type="checkbox" name="INTERETS" value="Arrivages & nouveautés" checked><span>Arrivages &amp; nouveautés</span></label>
+              </fieldset>
+
+              <label class="consent">
+                <input type="checkbox" name="OPT_IN" value="1" required>
+                <span>J'accepte de recevoir la newsletter de La Cave de l'Œnologue et je certifie avoir 18 ans ou plus. Désinscription possible à tout moment via le lien présent dans chaque e-mail.</span>
+              </label>
+
+              <!-- Anti-spam : champ invisible -->
+              <input type="text" name="email_address_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <button type="submit" class="btn">S'inscrire à la newsletter</button>
+              <p class="nl-message" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
         </div>
       </div>
     </section>
@@ -336,6 +416,8 @@
         <a href="#selection">La sélection</a>
         <a href="#vignerons">Vignerons</a>
         <a href="#evenements">Évènements</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#newsletter">Newsletter</a>
         <a href="#infos">Contact</a>
       </nav>
       <p class="legal-warning">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br>La vente d'alcool est interdite aux mineurs de moins de 18 ans.</p>
@@ -343,6 +425,8 @@
     </div>
   </footer>
 
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/agenda.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
