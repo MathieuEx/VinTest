@@ -273,8 +273,9 @@ p { margin: 0 0 1.1em; }
 }
 .split-media::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
 .split-media::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-.split-media img { width: 100%; aspect-ratio: 4 / 5; max-height: 640px; object-fit: cover; border-radius: var(--radius); }
-.split-media.tall img { aspect-ratio: 3 / 4; object-position: center 35%; }
+/* Photos affichées dans leur format d'origine : aucun recadrage ni zoom */
+.split-media img { width: 100%; height: auto; border-radius: var(--radius); }
+#oenologue .split-media { max-width: 460px; justify-self: center; }
 
 /* Piliers de la sélection */
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-bottom: 4.5rem; }
@@ -457,7 +458,7 @@ p { margin: 0 0 1.1em; }
   .split, .info-grid { grid-template-columns: 1fr; }
   .split.reverse .split-media { order: 0; }
   .split-media { max-width: 560px; width: 100%; margin-inline: auto; }
-  .split-media img, .split-media.tall img { aspect-ratio: 4 / 3; max-height: none; }
+  #oenologue .split-media { max-width: 420px; }
   .agenda-grid { grid-template-columns: 1fr; }
   .pillars, .values { grid-template-columns: 1fr; gap: 1.6rem; }
   .hero-media::after { background: linear-gradient(0deg, rgba(5,33,23,.97) 10%, rgba(5,33,23,.7) 100%); }
@@ -472,7 +473,6 @@ p { margin: 0 0 1.1em; }
   .contact-item { grid-template-columns: auto 1fr; }
   .ci-go { display: none; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .split-media img, .split-media.tall img { aspect-ratio: 1 / 1; }
   .nl-row { grid-template-columns: 1fr; }
   .agenda-item { grid-template-columns: 64px 1fr; gap: 1rem; }
   .menu-toggle { padding: .4rem .45rem .4rem .9rem; gap: .55rem; }
