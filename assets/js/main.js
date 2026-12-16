@@ -24,7 +24,56 @@
   }
   setMenu(false);
   toggle.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
-  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+
+  // ---------- Navigation entre rubriques : fondu, sans défilement ----------
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var veil = document.createElement('div');
+  veil.className = 'page-veil';
+  veil.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(veil);
+  var navigating = false;
+
+  function closeMenuInstantly() {
+    if (!document.body.classList.contains('menu-open')) return;
+    panel.classList.add('instant');
+    setMenu(false);
+    panel.offsetHeight; // applique la fermeture sans animation
+    panel.classList.remove('instant');
+  }
+
+  function jumpTo(target, hash) {
+    closeMenuInstantly();
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', hash);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var hash = a.getAttribute('href');
+    var target = hash.length > 1 && document.getElementById(hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    if (navigating) return;
+
+    if (reduceMotion.matches) { jumpTo(target, hash); return; }
+
+    navigating = true;
+    veil.classList.remove('out');
+    veil.classList.add('on');
+    setTimeout(function () {
+      jumpTo(target, hash);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          veil.classList.add('out');
+          veil.classList.remove('on');
+          setTimeout(function () { navigating = false; }, 450);
+        });
+      });
+    }, 300);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
   });
